@@ -11,6 +11,7 @@
     3. [Examples](#examples)
 3. [Retrieving content items](#retrieving-content-items)
     1. [Casting to strong types](#casting-to-strong-types)
+4. [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution)
 
 <!-- /TOC -->
 
@@ -18,7 +19,7 @@
 
 Besides the [basic methods](https://github.com/Kentico/delivery-sdk-java#basic-querying) for retrieving content items, the `DeliveryClient` supports fetching of strongly-typed models.
 
-```csharp
+```java
 // Basic retrieval
 new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3")
 .getItem("article_about_coffee");
@@ -99,8 +100,44 @@ You can find a sample model at <https://github.com/Kentico/delivery-sdk-java/blo
 
 ## Retrieving content items
 
-All the `getItem` and `getItems` methods have their corresponding methods where you can pass in a Class that represents the model you want to load. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the class for type parameter `<T>`.
+All the `getItem` and `getItems` methods have their corresponding methods where you can pass in a Class that represents the model you want to load. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the class as an additional argument.
+
+You can either specify the type directly (e.g., `getItem("on_roasts", ArticleItem.class)`) or pass the type as `Object.class` (e.g., `getItem("on_roasts", Object.class)`). Use the second approach if you don't know what the type is to let the SDK resolve it during runtime.
+
+This argument represents the model you want to load. You can specify the parameter in two ways:
+
+- by using a content type model, for example `getItem("on_roasts", ArticleItem.class)`
+- by passing `Object.class`, for example, `getItem("on_roasts", Object.class)`
+
+Use the second approach if you don't know what the content type will be and you want the application to resolve it during runtime. See [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution) for more details.
+
 
 ### Casting to strong types
 
 Note that it's possible to cast `ContentItemResponse` and `ContentItemsListingResponse` to strongly-typed equivalents by calling `castTo(Class<T> tClass)`.  Calling this method on `ContentItemsListingResponse` returns `List<T>`.
+
+## Adding support for runtime type resolution
+
+The `DeliveryClient` supports runtime type resolution. This means you can pass `Object.class` as an argument instead of explicitly specifying the data type in the model or when calling the `getItem` and `getItems` methods. The data type will be resolved dynamically during the runtime.
+
+For example:
+
+```java
+Object model = client.getItem("on_roasts", Object.class);
+Assert.assertTrue(model instanceOf ArticleItem); // type will be e.g. 'ArticleItem'
+```
+
+For this to work, the SDK needs to know the mappings between the content types and your models.
+
+If you want to use the runtime type resolution in your application, you have 3 options.  You can either register the codename of the type with your class.  You can annotate you class with `@ContentItem(codename)` and register just the class.  You can also scan the classpath for annotated classes.
+
+```java
+// register by codename
+client.registerType("article", ArticleItem.class);
+
+// register by annotated class
+client.registerType(ArticleItem.class);
+
+// register by scanning the classpath for annotated classes
+client.scanClasspathForMappings("com.dancinggoat");
+```
