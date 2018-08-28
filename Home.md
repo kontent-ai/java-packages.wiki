@@ -27,3 +27,5 @@ Welcome to the Kentico Cloud Delivery Java SDK documentation.
 
 ## Forums
 * [Kentico Cloud Community Forums](https://forums.kenticocloud.com/)
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-java/wiki/Home?pixel)
