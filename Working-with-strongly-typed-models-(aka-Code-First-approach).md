@@ -6,7 +6,7 @@
 2. [Defining a model](#defining-a-model)
     1. [Typing the properties](#typing-the-properties)
         1. [Typing simple elements](#typing-simple-elements)
-        2. [Typing Modular content](#typing-modular-content)
+        2. [Typing linked content itms](#typing-linked-content-items)
     2. [Naming the properties](#naming-the-properties)
     3. [Examples](#examples)
 3. [Retrieving content items](#retrieving-content-items)
@@ -50,11 +50,11 @@ Here are the data types you can use for different content type elements:
 - `List<com.kenticocloud.delivery.Asset>` for Assets elements
 - `List<com.kenticocloud.delivery.Taxonomy>` for Taxonomy elements
 
-#### Typing Modular content
+#### Typing linked content items
 
-Mapping to individual items of modular content is supported, see [Naming the properties](#naming-the-properties).
+Mapping to individual linked content items is supported, see [Naming the properties](#naming-the-properties).
 
-To map to several modular content elements, use either `List<T>` or `Map<String, T>`.
+To map to several *Linked items* elements, use either `List<T>` or `Map<String, T>`.
 
 Depending on your scenario, use one of the following as the data type parameter:
 
@@ -72,7 +72,7 @@ public class Article {
 
 #### Typing Rich text
 
-For Rich text elements, use `String` to receive HTML code resolved using string-based resolver as outlined in [Rendering modular content items in Rich text](https://github.com/Kentico/delivery-sdk-java/wiki/Rendering-modular-content-items-in-Rich-text).
+For Rich text elements, use `String` to receive HTML code resolved using string-based resolver as outlined in [Rendering  content items in Rich text](https://github.com/Kentico/delivery-sdk-java/wiki/Rendering-content-items-in-Rich-text).
 
 ### Naming the properties
 
@@ -85,9 +85,9 @@ If you need to change the codename of an element the property is bound to, you c
 public string articleTitle;
 ```
 
-Modular content elements are matched in the same manner as content type elements.
+Linked items elements are matched in the same manner as content type elements.
 
-If you need to change the codename of a single modular content the property is bound to, you can enrich the property with the `ContentItemMapping` annotation.
+If you need to change the codename of a single linked content item the property is bound to, you can enrich the property with the `ContentItemMapping` annotation.
 
 ```java
 @ContentItemMapping("origins_of_arabica_bourbon")
