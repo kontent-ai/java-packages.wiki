@@ -6,7 +6,7 @@
 2. [Defining a model](#defining-a-model)
     1. [Typing the properties](#typing-the-properties)
         1. [Typing simple elements](#typing-simple-elements)
-        2. [Typing linked content itms](#typing-linked-content-items)
+        2. [Typing linked content items](#typing-linked-content-items)
     2. [Naming the properties](#naming-the-properties)
     3. [Examples](#examples)
 3. [Retrieving content items](#retrieving-content-items)
