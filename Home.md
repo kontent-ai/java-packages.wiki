@@ -7,7 +7,7 @@ Welcome to the Kentico Kontent Delivery Java SDK documentation.
   * [Loading DeliveryClient settings from application.properties](Loading-DeliveryClient-settings-from-application.properties)
 * **Customization and extensibility**
   * [Resolving links to content items](Resolving-links-to-content-items)
-  * [Rich text rendering](https://github.com/Kentico/delivery-sdk-java/wiki/Rich-text-rendering)
+  * [Rich text resolution](https://github.com/Kentico/delivery-sdk-java/wiki/Rich-text-resolution)
   * [Working with strongly typed models (aka Code First approach)](Working-with-strongly-typed-models-(aka-Code-First-approach))
 * **Unit testing**
   * [Faking responses](Faking-responses)
