@@ -141,5 +141,3 @@ client.registerType(ArticleItem.class);
 // register by scanning the classpath for annotated classes
 client.scanClasspathForMappings("com.dancinggoat");
 ```
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-java/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29?pixel)
