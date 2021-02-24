@@ -24,5 +24,3 @@ Welcome to the Kentico Kontent Delivery Java SDK documentation.
 ## Product roadmap
 * [Kentico Kontent Roadmap](http://kontent.ai/roadmap)
 
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-java/wiki/Home?pixel)
