@@ -1,18 +1,85 @@
 # Credentials
 
-* Customer SuccessDevRelExp Sonatype_service_account  - id:328 - Nextu credentials
-* Customer SuccessDevRelExp GPG_JAVA_SDK_MAVEN - id:774 - GPG key
+> If you want to publish the new version, you need to have credentials for [Nexus Repository Manager](https://oss.sonatype.org/) as well as GPG key information for signing the artifacts. All of these are stored in password manager under DevRelExp folder.
+
+* *Customer Success> DevRelExp > Sonatype_service_account* - id:328 - [Nexus Repository Manager](https://oss.sonatype.org/) credentials
+* *Customer Success > DevRelExp >  GPG_JAVA_SDK_MAVEN* - id:774 - GPG key used for artifacts signing
+
+There are 5 keys for succesfull publishing and they can be provided via `local.properties` file, or via environment variables. This code is at the beginning of `/build.gradle` file.
+
+> if you wan to use `local.properties` file, copy `local.properties.template` file in this directory to `local.properties` (which will be ignored by Git).
+
+| Key | local.properties property name | environment variable name |
+|---|:---:|:---:|
+|Nexus User Name|`nexusUsername`|`NEXUS_USERNAME`|
+|Nexus Password |`nexusPassword`|`NEXUS_PASSWORD`|
+|GPG Key ID |`signingKeyId`|`signingKeyId`|
+|GPG Private Key |`signingKey`|`SIGNING_KEY`|
+|GPG Password Phrasey |`signingPassword`|`SIGNING_PASSWORD`|
 
 # Release process
 
-> X.Y.Z-SNAPSHOT vs X.Y.Z
+Release proces is using gradle plugin [maven-publish](https://docs.gradle.org/current/userguide/publishing_maven.html) for creating the publication from the source code and the metadata and send's it to the [Nexus Repository Manager](https://oss.sonatype.org/). Second gradle plugin, [signing](https://docs.gradle.org/current/userguide/signing_plugin.html#signing_plugin), is responsible for signing the artifacts produced by the maven-publish plugin.
 
-## Pipeline release
+> maven-publish definition for kontent-delivery is stored in `/kontent-delivery/build.gradle` in `publishing` section
 
-## Manual release
+## Version specification
+
+Version number is loaded at the bottom of the `/build.gradle` file. It is either loaded from the `RELEASE_TAG` environment variable (used for GitHub workflow release), or using hardcoded fallback (mostly for Manual release). 
+
+### Snapshot release - X.Y.Z-SNAPSHOT vs X.Y.Z
+
+If you define tag name with "-SNAPSHOT" suffix i.e. `4.4.0-SNAPSHOT` artifact will be published to the `https://oss.sonatype.org/content/repositories/snapshots/`, so that you could use it when you want to test out beta version release. Snapshot will be available, but not on from maven central repository, but from staging endpoint:
+
+```gradle
+reositories {
+   // typically you would use mavenCentral()
+   maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+}
+
+dependencies {
+  implementation 'com.github.kentico:kontent-delivery:4.4.0-SNAPSHOT'
+}
+// ...
+```
+
+You could also list snapshost and browse snapshots in [Nexus Repository Manager](https://oss.sonatype.org/)
+
+TODO - IMAGE
+
+### Final version
+
+If you define tag name without "-SNAPSHOT" suffix i.e. `4.4.0` artifact will be published among the stagin repositories `https://oss.sonatype.org/service/local/staging/deploy/maven2/`. YOu can check it and release it. In order to do that you need to follow theese steps:
+
+## Sending Artifacts to Nexus Repository Manager Staging Phase
+
+### GitHub workflow Release
+
+### Manual Release
 
 1. Copy the `local.properties.template` file in this directory to `local.properties` (which will be ignored by Git)).
 1. Set each variable on `local.properties` from the password manager, or contact @Kentico/developer-relations team to get them.
-1. Set version you want to publish in [`build.gradle`](./build.gradle#L69).
-1. Build the solution `./gradlew build`.
-1. Run `./gradlew bintrayUpload`.
+1. Set version you want to publish at the bottom of [`build.gradle`](./build.gradle).
+1. (Optional - to run tests etc.) Build the solution `./gradlew build`.
+1. Run `./gradlew publish`.
+
+> Artifacts are in staging phase onn Nexus Repository Manager
+
+## Send artifacts from Nexus Repository Manager Staging Phase to Maven Central
+
+1. Check the content of the staging repository (*sometimes it takes a couple of minutes until the repository is visible in the Nexus Repository Manager UI*) that have been sent usinf [Github Workflow Release](#Github Workflow Release), or [Manual Release](#Manual-Release). It should contains theese types of files:
+
+    * Maven metadata files at the top
+    * POM file
+    * Sources jar
+    * Javadoc jar
+    * Module jar (not really necessary)
+    * Released jar
+    * hash files for all of above
+
+    > Because of the buggy nature in the last bullet point, you will find some of them do not contain all these requirements. If none of them do (and you've been waiting for a reasonable amount of time after the build), your best bet is to trigger another release. It is fine to from the staging repository as well as github release and git tag if you were using [Github Workflow Release](#Github Workflow Release).
+
+1. Select ""
+
+TODO: image
+
