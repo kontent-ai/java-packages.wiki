@@ -49,7 +49,7 @@ dependencies {
 
 You could also list snapshots and browse snapshots in [Nexus Repository Manager](https://oss.sonatype.org/)
 
-![Nexus Snapshots Browsing](./assets/nexus-snapshots-browsing)
+![Nexus Snapshots Browsing](./assets/nexus-snapshots-browsing.png)
 
 ### Final version
 
