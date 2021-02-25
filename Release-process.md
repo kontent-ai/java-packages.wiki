@@ -100,7 +100,7 @@ If you define tag name without "-SNAPSHOT" suffix i.e. `4.4.0` artifact will be 
 
     ![Release the repository](assets/release-closed-repository.png)
 
-1. 
+1. Increase the patch version and append `-SNAPSHOT` in the bottom of `/build.gradle` file (i.e. `4.4.1-SNAPSHOT`) to be ready for next development.
 
 🎉Hooray - you have published a new version. 🚀 You could check it on:
 
