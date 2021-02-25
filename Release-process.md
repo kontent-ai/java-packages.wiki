@@ -1,6 +1,6 @@
 # Release
 
-// TODO schema
+![Java SDK release process](./assets/java-sdk-release-process.png)
 
 ## Credentials
 
@@ -100,3 +100,9 @@ If you define tag name without "-SNAPSHOT" suffix i.e. `4.4.0` artifact will be 
 
     ![Release the repository](assets/release-closed-repository.png)
 
+1. 
+
+🎉Hooray - you have published a new version. 🚀 You could check it on:
+
+* <https://repo1.maven.org/maven2/com/github/kentico/kontent-delivery/>
+* <https://repo1.maven.org/maven2/com/github/kentico/kontent-delivery-generators/>
