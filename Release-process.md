@@ -1,6 +1,5 @@
 # Release
 
-![Java SDK release process](./assets/java-sdk-release-process.png)
 
 ## Credentials
 
