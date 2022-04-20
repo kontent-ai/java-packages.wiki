@@ -4,7 +4,6 @@ Welcome to the Kentico Kontent Delivery Java SDK documentation.
 
 * **Configuration**
   * [Using Spring Boot Configuration and DI to Instantiate the DeliveryClient](Using-the-Spring-Boot-Configuration-and-DI-to-Instantiate-the-DeliveryClient)
-  * [Loading DeliveryClient settings from application.properties](Loading-DeliveryClient-settings-from-application.properties)
 * **Customization and extensibility**
   * [Resolving links to content items](Resolving-links-to-content-items)
   * [Rich text resolution](https://github.com/Kentico/delivery-sdk-java/wiki/Rich-text-resolution)
