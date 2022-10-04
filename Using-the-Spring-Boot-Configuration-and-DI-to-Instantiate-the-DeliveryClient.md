@@ -1,9 +1,10 @@
-You can use Spring `@Configuration` and `@Bean` data annotation to register the Kontent Delivery client and then used `@Autowired` when you need to use it 
+# Spring Boot and DI to register delivery client
 
-The approach is showcased on [Sprongboot sample application](https://github.com/Kentico/kontent-java-packages/tree/master/sample-app-spring-boot) - the code part is in [~/sample-app-spring-boot/src/main/java/kentico/kontent/delivery/sample/dancinggoat/springboot/KontentConfiguration.java file](https://github.com/Kentico/kontent-java-packages/blob/master/sample-app-spring-boot/src/main/java/kentico/kontent/delivery/sample/dancinggoat/springboot/KontentConfiguration.java).
+You can use Spring `@Configuration` and `@Bean` data annotation to register the Kontent Delivery client and then used `@Autowired` when you need to use it
+
+The approach is showcased on [Spring Boot sample application](https://github.com/kontent-ai/java-packages/tree/master/sample-app-spring-boot) - the code part is in [~/sample-app-spring-boot/src/main/java/kentico/kontent/delivery/sample/dancinggoat/springboot/KontentConfiguration.java file](https://github.com/kontent-ai/java-packages/blob/master/sample-app-spring-boot/src/main/java/kentico/kontent/delivery/sample/dancinggoat/springboot/KontentConfiguration.java).
 
 You can see there you can register recovers as well.
-
 The template is simple.
 
 ```java
@@ -32,11 +33,12 @@ public class KontentConfiguration {
 
 And then in a (most probably) controller, you just use the client:
 
-````java
+```java
 // ...
 
 @Controller
 public class ArticleController {
+
     @Autowired
     DeliveryClient deliveryClient;
 

@@ -1,22 +1,29 @@
-## Contents
+# Resolving links to content items
 
 <!-- TOC -->
 
-1. [Content links](#content-links)
-2. [Implementing a resolver](#implementing-a-resolver)
-3. [Registering a resolver](#registering-a-resolver)
-4. [Retrieving Rich text content](#retrieving-rich-text-content)
+- [Resolving links to content items](#resolving-links-to-content-items)
+  - [Content links](#content-links)
+  - [Implementing a resolver](#implementing-a-resolver)
+  - [Registering a resolver](#registering-a-resolver)
+  - [Retrieving Rich text content](#retrieving-rich-text-content)
 
 <!-- /TOC -->
 
 ## Content links
 
-[Rich text elements](https://docs.kontent.ai/tutorials/develop-apps/get-content/dealing-with-structure-in-rich-text) in Kentico Kontent can contain links to other content items. For example, if you run a blog, these content item links might represent hyperlinks to other blog posts or your contact page.
+[Rich text elements](https://docs.kontent.ai/tutorials/develop-apps/get-content/dealing-with-structure-in-rich-text) in Kontent.ai can contain links to other content items. For example, if you run a blog, these content item links might represent hyperlinks to other blog posts or your contact page.
 
 Without adjusting your project, any link in a Rich text element that points to a content item will contain an empty value.
 
 ```html
-<p>Each AeroPress comes with a <a href="" data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8">pack of filters</a> included in the box.</p>
+<p>
+  Each AeroPress comes with a
+  <a href="" data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8"
+    >pack of filters</a
+  >
+  included in the box.
+</p>
 ```
 
 To make sure such links resolve correctly on your website, you need to complete these steps:
@@ -32,18 +39,18 @@ Your content link URL resolver must implement the `ContentLinkUrlResolver` inter
 
 Your broken link URL resolver must implement the `BrokenLinkUrlResolver` interface, which is a functional interface for resolving URLs to missing content items, with a `String resolveBrokenLinkUrl()` method.
 
-* **ContentLinkUrlResolver** – used when the linked content item is available.
-* **BrokenLinkUrlResolver** – used when the linked content item is not available.
+- **ContentLinkUrlResolver** – used when the linked content item is available.
+- **BrokenLinkUrlResolver** – used when the linked content item is not available.
 
 When are content items available?
 
-* For live environment, a content item is available when published, and unavailable when deleted or unpublished.
-* For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
+- For live environment, a content item is available when published, and unavailable when deleted or unpublished.
+- For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
 
 ```java
 // Sample resolver implementation
 public class CustomContentLinkUrlResolver implements ContentLinkUrlResolver {
-    
+
     @Override
     String resolveLinkUrl(Link link) {
         // Resolves URLs to content items based on the 'accessory' content type
@@ -69,12 +76,11 @@ When building the resolver logic, you can use the `link` argument in your code.
 
 The `link` argument provides the following information about the linked content item:
 
-
-Method | Description | Example
----------|-------------|--------
-`getCodename()` | The codename of the linked content item. | `aeropress_filters`
-`getUrlSlug()` | The URL slug of the linked content item. The value is `null` if the item's content type doesn't have a URL slug element in its definition. | `aeropress-filters`
-`getType()` | The codename of the content type of the linked content item. | `accessory`
+| Method          | Description                                                                                                                                | Example             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `getCodename()` | The codename of the linked content item.                                                                                                   | `aeropress_filters` |
+| `getUrlSlug()`  | The URL slug of the linked content item. The value is `null` if the item's content type doesn't have a URL slug element in its definition. | `aeropress-filters` |
+| `getType()`     | The codename of the content type of the linked content item.                                                                               | `accessory`         |
 
 ## Registering a resolver
 
@@ -82,7 +88,7 @@ Once you implement the resolver, you need to register it in the `DeliveryClient`
 
 ```java
 // Sets the resolver as an optional dependency of the DeliveryClient
-DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3"); 
+DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
 client.setContentLinkUrlResolver(new CustomContentLinkUrlResolver());
 client.setBrokenLinkUrlResolver(new CustomBrokenContentLinkUrlResolver());
 ```
@@ -90,7 +96,7 @@ client.setBrokenLinkUrlResolver(new CustomBrokenContentLinkUrlResolver());
 You can also register lambdas with the `DeliveryClient` as the resolvers are functional interfaces.
 
 ```java
-DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3"); 
+DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
 client.setContentLinkUrlResolver((link) -> {
     if ("accessory".equals(link.getCodename())) {
         return String.format("/accessories/%s", link.getUrlSlug());
@@ -115,5 +121,13 @@ String description = item.getString("long_description");
 The URL to the content item in the text is now correctly resolved.
 
 ```html
-<p>Each AeroPress comes with a <a href="/accessories/aeropress-filters" data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8">pack of filters</a> included in the box.</p>
+<p>
+  Each AeroPress comes with a
+  <a
+    href="/accessories/aeropress-filters"
+    data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8"
+    >pack of filters</a
+  >
+  included in the box.
+</p>
 ```
